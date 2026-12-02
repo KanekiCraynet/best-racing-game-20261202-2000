@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEON RUSH — Arcade Racer</title>
+<link rel="preload" href="assets/fonts/Orbitron-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <!-- Static sky layer (TECHART §2): painted once at load, moved with a
+       CSS transform for parallax — never re-blitted per frame. -->
+  <canvas id="sky" width="960" height="1080" aria-hidden="true"></canvas>
+  <canvas id="game" width="960" height="540" role="img"
+    aria-label="NEON RUSH: arcade racing game. Use left and right arrow keys to change lanes, space for nitro, down arrow to brake."></canvas>
+
+  <!-- HUD: all live values are DOM text, not canvas pixels -->
+  <div id="hud" aria-hidden="false">
+    <div class="hud-panel hud-left">
+      <div class="hud-label">Score</div>
+      <div id="hud-score" class="hud-big">0</div>
+      <div class="hud-sub">Best <span id="hud-best">0</span></div>
+      <div class="hud-sub">Lap <span id="hud-lap">1/3</span></div>
+      <div class="hud-sub">Lives <span id="hud-lives" aria-label="3 lives">▮▮▮</span></div>
+    </div>
+    <div class="hud-panel hud-center">
+      <div id="hud-lap-big">LAP 1/3</div>
+    </div>
+    <div class="hud-panel hud-right">
+      <div class="hud-label">Speed</div>
+      <div class="hud-big"><span id="hud-speed">0</span><span class="hud-unit"> km/h</span></div>
+      <div class="hud-label hud-nitro-label">Nitro <span id="hud-nitro-state">READY</span></div>
+      <div id="hud-nitro" role="img" aria-label="Nitro: 1 of 3 segments">
+        <span class="nitro-seg"></span><span class="nitro-seg"></span><span class="nitro-seg"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="banner" aria-hidden="true"></div>
+  <div id="countdown" aria-hidden="true"></div>
+  <div id="status" class="sr-only" aria-live="polite"></div>
+
+  <!-- Menu overlay -->
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1 class="title">NEON RUSH</h1>
+      <p class="subtitle">ARCADE RACER</p>
+      <p class="best-line">Best score: <span id="menu-best">0</span></p>
+      <button id="btn-start" class="btn btn-primary" type="button">Start Race</button>
+      <p class="howto">← → / A D — steer &nbsp;·&nbsp; SPACE — nitro &nbsp;·&nbsp; ↓ / S — brake<br>
+      P — pause &nbsp;·&nbsp; M — mute &nbsp;·&nbsp; 3 laps, 3 lives, don't hit anything.</p>
+    </div>
+  </div>
+
+  <!-- Pause overlay -->
+  <div id="pause" class="overlay hidden">
+    <div class="panel">
+      <h2 class="panel-title">PAUSED</h2>
+      <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+      <button id="btn-quit" class="btn btn-ghost" type="button">Quit to Menu</button>
+    </div>
+  </div>
+
+  <!-- Game over overlay -->
+  <div id="gameover" class="overlay hidden">
+    <div class="panel">
+      <h2 class="panel-title danger">WRECKED</h2>
+      <p class="final-label">Final score</p>
+      <p id="final-score" class="final-score">0</p>
+      <p id="final-best" class="final-best">Best: 0</p>
+      <p id="final-newbest" class="newbest hidden">NEW BEST!</p>
+      <button id="btn-restart" class="btn btn-primary" type="button">Restart</button>
+      <button id="btn-menu-over" class="btn btn-ghost" type="button">Menu</button>
+      <p class="howto">Press R or Enter to race again.</p>
+    </div>
+  </div>
+
+  <!-- Finish overlay -->
+  <div id="finish" class="overlay hidden">
+    <div class="panel">
+      <h2 class="panel-title win">FINISH!</h2>
+      <p class="final-label">Race time <span id="finish-time">0:00.0</span></p>
+      <p class="final-label">Final score</p>
+      <p id="finish-score" class="final-score">0</p>
+      <p id="finish-best" class="final-best">Best: 0</p>
+      <p id="finish-newbest" class="newbest hidden">NEW BEST!</p>
+      <button id="btn-again" class="btn btn-primary" type="button">Race Again</button>
+      <button id="btn-menu-fin" class="btn btn-ghost" type="button">Menu</button>
+      <p class="howto">Press R or Enter to race again.</p>
+    </div>
+  </div>
+
+  <!-- Touch controls (visible while racing) -->
+  <div id="touch">
+    <button id="touch-left" class="touch-btn" type="button" aria-label="Steer left">◀</button>
+    <button id="touch-nitro" class="touch-btn touch-nitro" type="button" aria-label="Nitro">NITRO</button>
+    <button id="touch-right" class="touch-btn" type="button" aria-label="Steer right">▶</button>
+  </div>
+
+  <div id="corner">
+    <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause">II</button>
+    <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false">♪</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
